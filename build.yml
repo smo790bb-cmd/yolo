@@ -1,0 +1,63 @@
+name: Build and publish video
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libraqm0 libfribidi0
+          pip install pillow numpy fonttools brotli
+
+      - name: Build the video
+        run: python run.py
+
+      - name: Prepare web page
+        run: |
+          cp "out/YOLO drones explainer.mp4" site/video.mp4
+          ffmpeg -y -loglevel error -i "out/YOLO script.srt" site/subtitles.vtt
+          cp "out/YOLO script.srt" site/subtitles.srt
+
+      - name: Keep the video as a downloadable file
+        uses: actions/upload-artifact@v4
+        with:
+          name: yolo-video
+          path: |
+            out/YOLO drones explainer.mp4
+            out/YOLO script.srt
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
