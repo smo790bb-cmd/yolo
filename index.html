@@ -1,34 +1,153 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شنو هو YOLO؟ — دراسة حالة: الطائرات المسيّرة</title>
-<style>
-  body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #fff5eb; color: #323c5a; }
-  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
-  h1 { margin: 0 0 6px; font-size: 30px; }
-  .sub { margin: 0 0 20px; color: #5a6482; }
-  video { width: 100%; border-radius: 14px; background: #000; box-shadow: 0 8px 30px rgba(50, 60, 90, .2); }
-  .credits { margin-top: 20px; padding: 14px 18px; background: #fff; border-radius: 12px; line-height: 1.9; }
-  .links a { display: inline-block; margin: 14px 0 0 10px; padding: 8px 14px; background: #1e4678; color: #fff; border-radius: 8px; text-decoration: none; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>وعي سيبراني | التوعية التفاعلية بالأمن السيبراني</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>شنو هو YOLO؟</h1>
-  <p class="sub">وين يستخدم؟ ودراسة حالة: الطائرات المسيّرة — الجامعة المستنصرية، كلية العلوم، قسم علوم الحاسوب</p>
-  <video controls preload="metadata" src="video.mp4">
-    <track kind="subtitles" src="subtitles.vtt" srclang="ar" label="العربية">
-  </video>
-  <div class="credits">
-    <b>إعداد:</b> أحمد ماجد حميد<br>
-    <b>بإشراف الأستاذ:</b> صلاح طه علاوي
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🛡</div>
+        <div><strong>وعي سيبراني</strong><small>ابقَ آمناً وواعياً</small></div>
+      </div>
+      <div class="side-label">قائمة التعلّم</div>
+      <nav id="mainNav">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> الرئيسية</button>
+        <button class="nav-link" data-page="basics"><span>◈</span> أساسيات الأمن السيبراني</button>
+        <button class="nav-link" data-page="attacks"><span>⚠</span> الهجمات الإلكترونية</button>
+        <button class="nav-link" data-page="password"><span>🔑</span> أمان كلمات المرور</button>
+        <button class="nav-link" data-page="phishing"><span>✉</span> التوعية بالتصيد الاحتيالي</button>
+        <button class="nav-link" data-page="tips"><span>✓</span> نصائح أمنية</button>
+        <button class="nav-link" data-page="quiz"><span>▤</span> اختبار تفاعلي</button>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-icon">💡</div>
+        <strong>تذكّر</strong>
+        <p>فكّر قبل النقر، واحمِ هويتك الرقمية.</p>
+      </div>
+      <div class="side-footer">مشروع مقرر الوسائط المتعددة<br>الإصدار 1.0</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">التثقيف بالأمن السيبراني</div>
+          <h1 id="pageTitle">اعداد الطالب :احمد ماجد حميد<br>مرحباً بك في وعي سيبراني</h1>
+        </div>
+        <div class="user-chip"><span class="online-dot"></span> وضع التعلّم</div>
+      </header>
+
+      <section class="page active" id="dashboard">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="pill">سلامتك الرقمية تبدأ من هنا</div>
+            <h2>اكتسب عادات أكثر أماناً<br><em>في العالم الرقمي.</em></h2>
+            <p>تعرّف على التهديدات الإلكترونية الشائعة، وتعلّم حماية معلوماتك، واختبر معرفتك من خلال أنشطة عملية.</p>
+            <button class="primary-btn" data-go="basics">ابدأ التعلّم <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-label="رسم توضيحي لدرع الحماية السيبرانية">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="shield">✓</div><span class="float-icon lock">🔒</span><span class="float-icon code">&lt;/&gt;</span><span class="float-icon wifi">⌁</span>
+          </div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">مسار التعلّم</span><h2>استكشف الوحدات التعليمية</h2></div><span class="muted">اختر أي موضوع للبدء</span></div>
+        <div class="module-grid">
+          <article class="module-card" data-go="basics"><div class="module-icon purple">◈</div><span class="module-tag">01 · مقدمة</span><h3>أساسيات الأمن السيبراني</h3><p>افهم الأمن الرقمي وأهميته.</p><span class="card-link">افتح الوحدة ←</span></article>
+          <article class="module-card" data-go="attacks"><div class="module-icon orange">⚠</div><span class="module-tag">02 · التهديدات</span><h3>الهجمات الإلكترونية</h3><p>تعرّف على الهجمات الشائعة وعلاماتها التحذيرية.</p><span class="card-link">افتح الوحدة ←</span></article>
+          <article class="module-card" data-go="password"><div class="module-icon blue">🔑</div><span class="module-tag">03 · تطبيق عملي</span><h3>أمان كلمات المرور</h3><p>تحقّق من قوة كلمة المرور محلياً في متصفحك.</p><span class="card-link">افتح الوحدة ←</span></article>
+          <article class="module-card" data-go="phishing"><div class="module-icon green">✉</div><span class="module-tag">04 · محاكاة</span><h3>التوعية بالتصيد الاحتيالي</h3><p>تدرّب على اكتشاف الرسائل المشبوهة.</p><span class="card-link">افتح الوحدة ←</span></article>
+          <article class="module-card" data-go="tips"><div class="module-icon pink">✓</div><span class="module-tag">05 · الوقاية</span><h3>نصائح أمنية</h3><p>اكتسب عادات بسيطة لحماية أجهزتك.</p><span class="card-link">افتح الوحدة ←</span></article>
+          <article class="module-card" data-go="quiz"><div class="module-icon teal">▤</div><span class="module-tag">06 · اختبار المعرفة</span><h3>اختبار تفاعلي</h3><p>أجب عن الأسئلة واحصل على نتيجتك.</p><span class="card-link">ابدأ الاختبار ←</span></article>
+        </div>
+        <div class="bottom-banner"><span>🛡</span><div><strong>الأمن عادة مستمرة وليس إجراءً لمرة واحدة.</strong><p>قد تُحدث الخطوات البسيطة فرقاً كبيراً في سلامتك على الإنترنت.</p></div></div>
+      </section>
+
+      <section class="page" id="basics">
+        <div class="intro-panel"><span class="eyebrow">الوحدة 01</span><h2>أساسيات الأمن السيبراني</h2><p>الأمن السيبراني هو ممارسة حماية الحواسيب والشبكات والتطبيقات والبيانات من الوصول غير المصرّح به أو التلف أو الهجمات.</p></div>
+        <div class="section-heading"><div><span class="eyebrow">المبادئ الأساسية</span><h2>مثلث أمن المعلومات</h2></div></div>
+        <div class="triad-grid">
+          <article class="info-card"><div class="big-symbol">🔐</div><h3>السرية</h3><p>يجب أن يتمكن الأشخاص المصرّح لهم فقط من الوصول إلى المعلومات الحساسة.</p><div class="example"><b>مثال:</b> استخدم صلاحيات الوصول والتشفير لحماية الملفات الخاصة.</div></article>
+          <article class="info-card"><div class="big-symbol">◆</div><h3>السلامة والتكامل</h3><p>يجب أن تبقى المعلومات دقيقة وكاملة ومحمية من التعديلات غير المصرّح بها.</p><div class="example"><b>مثال:</b> استخدم التجزئة وسجلات التدقيق لاكتشاف التغييرات غير المتوقعة.</div></article>
+          <article class="info-card"><div class="big-symbol">⚡</div><h3>التوافر</h3><p>يجب أن تكون الأنظمة والمعلومات متاحة للمستخدمين المصرّح لهم عند الحاجة.</p><div class="example"><b>مثال:</b> احتفظ بنسخ احتياطية وحافظ على موثوقية الأنظمة.</div></article>
+        </div>
+        <div class="callout"><strong>لماذا يُعد الأمن السيبراني مهماً؟</strong><p>يساعد على حماية الخصوصية الشخصية والمعلومات المالية وبيانات المؤسسات والخدمات التي يعتمد عليها الناس يومياً.</p></div>
+      </section>
+
+      <section class="page" id="attacks">
+        <div class="intro-panel"><span class="eyebrow">الوحدة 02</span><h2>الهجمات الإلكترونية الشائعة</h2><p>تعرّف على معنى التهديدات الشائعة والعلامات التحذيرية التي تساعدك على تجنبها.</p></div>
+        <div class="attack-grid">
+          <article class="attack-card"><div class="attack-emoji">🎣</div><h3>التصيد الاحتيالي</h3><p>رسائل احتيالية تهدف إلى خداع الأشخاص لكشف معلوماتهم أو فتح روابط ضارة.</p><span class="warning">علامة تحذيرية: طلبات مستعجلة أو روابط غير مألوفة.</span></article>
+          <article class="attack-card"><div class="attack-emoji">🦠</div><h3>البرمجيات الخبيثة</h3><p>برامج ضارة تهدف إلى إتلاف الجهاز أو تعطيل العمليات أو الوصول إلى المعلومات دون إذن.</p><span class="warning">علامة تحذيرية: تنزيلات أو تنبيهات غير متوقعة.</span></article>
+          <article class="attack-card"><div class="attack-emoji">🔒</div><h3>برامج الفدية</h3><p>نوع من البرمجيات الخبيثة يمنع الوصول إلى البيانات أو الأنظمة ويطلب دفع فدية.</p><span class="warning">علامة تحذيرية: تعذّر الوصول إلى الملفات فجأة.</span></article>
+          <article class="attack-card"><div class="attack-emoji">👤</div><h3>الهندسة الاجتماعية</h3><p>التلاعب بالأشخاص لدفعهم إلى مشاركة معلومات سرية أو تنفيذ إجراءات غير آمنة.</p><span class="warning">علامة تحذيرية: الضغط أو طلب السرية أو انتحال الشخصية.</span></article>
+          <article class="attack-card"><div class="attack-emoji">🔑</div><h3>هجمات كلمات المرور</h3><p>محاولات الحصول على كلمة مرور المستخدم أو تخمينها للوصول غير المصرّح به إلى الحساب.</p><span class="warning">علامة تحذيرية: إشعارات تسجيل دخول غير متوقعة.</span></article>
+          <article class="attack-card"><div class="attack-emoji">🌐</div><h3>هجوم الرجل في الوسط</h3><p>يعترض المهاجم الاتصال بين طرفين أو يغيّره سراً.</p><span class="warning">علامة تحذيرية: شبكات مشبوهة أو تحذيرات الشهادات.</span></article>
+        </div>
+      </section>
+
+      <section class="page" id="password">
+        <div class="intro-panel"><span class="eyebrow">الوحدة 03 · أداة عملية</span><h2>أداة فحص أمان كلمات المرور</h2><p>أدخل كلمة مرور تجريبية لمعرفة مستوى قوتها. تعمل هذه الأداة محلياً في متصفحك ولا ترسل كلمة المرور أو تخزّنها.</p></div>
+        <div class="practice-layout">
+          <div class="tool-card">
+            <label for="passwordInput">أدخل كلمة مرور تجريبية</label>
+            <div class="password-field"><input id="passwordInput" type="password" placeholder="اكتب كلمة مرور تجريبية..." autocomplete="off"><button id="togglePassword" class="eye-btn" type="button" aria-label="إظهار كلمة المرور">◉</button></div>
+            <div class="strength-track"><div id="strengthBar"></div></div>
+            <div class="strength-row"><span>القوة</span><strong id="strengthLabel">لم يتم الفحص</strong></div>
+            <ul class="checks">
+              <li id="lengthCheck">○ 12 حرفاً على الأقل</li><li id="upperCheck">○ حرف كبير باللغة الإنجليزية (A–Z)</li><li id="lowerCheck">○ حرف صغير باللغة الإنجليزية (a–z)</li><li id="numberCheck">○ رقم واحد على الأقل (0–9)</li><li id="symbolCheck">○ رمز خاص واحد على الأقل</li>
+            </ul>
+            <p class="privacy-note">🔐 ملاحظة الخصوصية: لا تُدخل كلمة مرور حقيقية أو مستخدمة مسبقاً. استخدم مثالاً افتراضياً.</p>
+          </div>
+          <div class="side-explain"><div class="big-symbol">🧠</div><h3>ما الذي يجعل كلمة المرور قوية؟</h3><p>كلمة المرور القوية طويلة وفريدة ويصعب تخمينها. ويمكن أن تكون العبارة المكوّنة من كلمات غير مترابطة أسهل في التذكر.</p><ul><li>استخدم كلمة مرور مختلفة لكل حساب.</li><li>استخدم مدير كلمات مرور موثوقاً.</li><li>فعّل المصادقة متعددة العوامل.</li><li>لا تشارك كلمات المرور عبر الرسائل.</li></ul></div>
+        </div>
+      </section>
+
+      <section class="page" id="phishing">
+        <div class="intro-panel"><span class="eyebrow">الوحدة 04 · محاكاة تفاعلية</span><h2>اكتشف رسائل التصيد الاحتيالي</h2><p>اقرأ كل مثال وحدد ما إذا كان مشبوهاً. هذه أمثلة تدريبية افتراضية وليست رسائل حقيقية.</p></div>
+        <div class="simulation-card">
+          <div class="mail-top"><span>صندوق الوارد · محاكاة تدريبية</span><span class="mail-dot">●●●</span></div>
+          <div class="mail-meta"><div class="sender-avatar">?</div><div><strong id="mailSender">دعم الحسابات</strong><small id="mailAddress">security-check@example.invalid</small></div><span class="mail-time">الآن</span></div>
+          <div class="mail-subject" id="mailSubject">مهم: تحقّق من حسابك الآن</div>
+          <div class="mail-body" id="mailBody">سيتم إيقاف حسابك اليوم. اضغط على الرابط أدناه وأدخل كلمة المرور للمحافظة على نشاط حسابك.</div>
+          <div class="fake-link" id="mailLink">https://example.invalid/تحقق-من-الحساب</div>
+          <div class="choice-row"><button class="choice-btn danger-btn" id="phishBtn">⚠ رسالة احتيالية</button><button class="choice-btn safe-btn" id="safeBtn">✓ رسالة سليمة</button></div>
+          <div id="phishFeedback" class="feedback" aria-live="polite">اختر إجابة لعرض التفسير.</div>
+          <button id="nextMail" class="primary-btn next-btn">المثال التالي ←</button>
+        </div>
+        <div class="tip-strip">قاعدة تدريبية: لا تستخدم روابط الرسائل غير المتوقعة لتسجيل الدخول. انتقل مباشرة إلى الموقع أو التطبيق الرسمي.</div>
+      </section>
+
+      <section class="page" id="tips">
+        <div class="intro-panel"><span class="eyebrow">الوحدة 05</span><h2>عادات ونصائح أمنية يومية</h2><p>استخدم قائمة التحقق هذه لاكتساب عادات رقمية أكثر أماناً.</p></div>
+        <div class="tips-list">
+          <label class="tip-item"><input type="checkbox"><span class="tip-check">✓</span><span><b>حدّث برامجك</b><small>ثبّت التحديثات الأمنية لنظام التشغيل والمتصفح والتطبيقات.</small></span></label>
+          <label class="tip-item"><input type="checkbox"><span class="tip-check">✓</span><span><b>فعّل المصادقة متعددة العوامل</b><small>أضف خطوة تحقق أخرى إلى الحسابات المهمة.</small></span></label>
+          <label class="tip-item"><input type="checkbox"><span class="tip-check">✓</span><span><b>أنشئ نسخاً احتياطية للبيانات المهمة</b><small>احتفظ بنسخ احتياطية آمنة وتأكد من إمكانية استعادة الملفات.</small></span></label>
+          <label class="tip-item"><input type="checkbox"><span class="tip-check">✓</span><span><b>تحقّق من الروابط قبل فتحها</b><small>تحقق بعناية من المرسل وعنوان الوجهة.</small></span></label>
+          <label class="tip-item"><input type="checkbox"><span class="tip-check">✓</span><span><b>استخدم شبكات آمنة</b><small>تجنب إجراء الأنشطة الحساسة عبر الشبكات اللاسلكية العامة غير المعروفة.</small></span></label>
+          <label class="tip-item"><input type="checkbox"><span class="tip-check">✓</span><span><b>اقفل أجهزتك</b><small>استخدم قفل الشاشة ولا تترك أجهزتك دون مراقبة.</small></span></label>
+        </div>
+        <div class="progress-note"><span id="tipsProgress">اكتملت 0 من 6 عادات أمنية</span><div class="mini-progress"><div id="tipsBar"></div></div></div>
+      </section>
+
+      <section class="page" id="quiz">
+        <div class="intro-panel"><span class="eyebrow">الوحدة 06 · الاختبار النهائي للمعرفة</span><h2>اختبر معرفتك بالأمن السيبراني</h2><p>أجب عن الأسئلة الخمسة. ستظهر نتيجتك والتغذية الراجعة بعد الانتهاء.</p></div>
+        <div class="quiz-card">
+          <div class="quiz-progress-row"><span id="questionCounter">السؤال 1 من 5</span><span id="quizPercent">20%</span></div><div class="quiz-progress"><div id="quizBar"></div></div>
+          <h3 id="questionText">ماذا تعني السرية في الأمن السيبراني؟</h3>
+          <div id="answerOptions" class="answer-options"></div>
+          <div class="quiz-controls"><button id="prevQuestion" class="secondary-btn" disabled>السابق ←</button><button id="nextQuestion" class="primary-btn">السؤال التالي ←</button></div>
+          <div id="quizResult" class="quiz-result" hidden></div>
+        </div>
+        <button id="restartQuiz" class="secondary-btn restart-btn" hidden>إعادة المحاولة ↻</button>
+      </section>
+
+      <footer class="main-footer"><span>وعي سيبراني · نظام التوعية التفاعلية بالأمن السيبراني</span><span>مشروع تعليمي · الإصدار 1.0</span></footer>
+    </main>
   </div>
-  <div class="links">
-    <a href="video.mp4" download>تنزيل الفيديو</a>
-    <a href="subtitles.srt" download>تنزيل ملف الحوار (SRT)</a>
-  </div>
-</main>
+  <script src="script.js"></script>
 </body>
 </html>
